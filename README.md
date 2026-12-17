@@ -1,1 +1,56 @@
-# dio-nashugo-ai-open-finance
+# Nashugo AI — DIO
+
+Banco educativo de demonstração para o desafio final da DIO (MVP, etapa 1). Tem um assistente por chat, um painel financeiro, a página de contas e transações e uma página de arquitetura. Toda a interface está em PT-BR.
+
+> **Demonstração — dados fictícios, sem conexão bancária.**
+
+## O que é sintético
+
+Tudo o que o aplicativo mostra vem de uma amostra local sintética em `src/lib/bank/data.ts`:
+
+- 3 contas fictícias (corrente, poupança e cartão de crédito), com saldos fixos.
+- 34 transações fictícias de 01/10/2026 a 15/12/2026, com estabelecimentos inventados.
+- A data de referência 15/12/2026, usada no lugar da data de hoje.
+- A **taxa demonstrativa de R$ 5,00 por US$ 1,00** (`DEMO_BRL_PER_USD` em `src/lib/bank/money.ts`). Ela é fixa e fictícia: não é cotação real e não vem de nenhum serviço de câmbio.
+
+## Integrações reais
+
+**Nenhuma nesta etapa.** Não há conexão com banco, Pluggy, Plaid, servidor MCP, serviço de câmbio ou modelo de linguagem. Nenhuma chamada a esses provedores foi feita ou testada, portanto não existem resultados reais deles neste repositório. Também não há backend, credenciais ou contas reais.
+
+A etapa 2 (planejada, não implementada) prevê uma integração em servidor, com segredos protegidos, que devolva os dados no mesmo formato `Account`/`Transaction` usado aqui.
+
+## Moeda
+
+- Os dados ficam em dólares (USD), no formato inspirado no Plaid, e não são alterados.
+- A exibição padrão é em reais (BRL). O seletor **R$ / US$** no topo alterna a exibição e a preferência fica salva no navegador.
+- A conversão acontece só no último passo (`formatMoney`), multiplicando centavos inteiros pela taxa inteira. Assim, qualquer total em reais é exatamente 5 vezes o total em dólares.
+- Em reais, os cartões de conta e a tabela de transações mostram também o valor original em USD, e cada resposta do chat informa a taxa usada.
+
+## Regras de cálculo
+
+- Valores em centavos inteiros.
+- Convenção do Plaid: saída positiva, entrada negativa; cartão tratado como dívida.
+- Limite e dívida do cartão nunca contam como saldo disponível.
+- Transferências e pagamentos de fatura ficam fora dos gastos.
+- Pendentes e pagos são informados separadamente.
+- O chat é determinístico (regras fixas). Fora da cobertura da amostra, ele declara a limitação em vez de estimar.
+
+## Estrutura
+
+- `src/lib/bank/` — dados, tipos, cálculos, períodos, moeda e motor de respostas do chat.
+- `src/lib/currency.tsx` — preferência de moeda de exibição.
+- `src/lib/chat-history.ts` — histórico de conversas no navegador (sem segredos).
+- `src/components/` — cabeçalho, chat e painel.
+- `src/routes/` — páginas `/`, `/contas` e `/sobre`.
+- `src/test/bank.test.ts` — testes dos cálculos, da moeda e das respostas.
+
+## Desenvolvimento
+
+```sh
+bun install
+bun run dev      # servidor local
+bun run test     # testes automáticos
+bun run build    # build de produção
+```
+
+Feito com TanStack Start, React, TypeScript, Tailwind CSS, shadcn/ui e Recharts.
