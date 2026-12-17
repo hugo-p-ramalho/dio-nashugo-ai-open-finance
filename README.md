@@ -1,5 +1,9 @@
 # Nashugo AI — DIO
 
+[![CI — testes e build](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml)
+
+**Aplicação no Lovable:** https://nashugo-ai-dio.lovable.app/ (publicação informada pelo provedor; verificar acesso público e navegação antes da submissão).
+
 Banco educativo de demonstração para o desafio final da DIO (MVP, etapa 1). Tem um assistente por chat, um painel financeiro, a página de contas e transações e uma página de arquitetura. Toda a interface está em PT-BR.
 
 > **Demonstração — dados fictícios, sem conexão bancária.**
@@ -54,3 +58,11 @@ bun run build    # build de produção
 ```
 
 Feito com TanStack Start, React, TypeScript, Tailwind CSS, shadcn/ui e Recharts.
+
+## Validação do código exportado
+
+O código do MVP foi transferido do projeto Lovable para este repositório. Os testes e a compilação são executados automaticamente no [GitHub Actions](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml), com `bun install --frozen-lockfile`, `bun run test` e `bun run build`. A primeira execução, em 17/12/2026, concluiu **22 testes aprovados em 2 arquivos** e **build bem-sucedido**. Isso valida a lógica testada e a compilação, **não** substitui teste ponta a ponta na URL pública nem comprova conexão bancária ou MCP.
+
+## Entrega na DIO
+
+Veja [docs/entrega-dio.md](docs/entrega-dio.md) para checklist de evidências, requisitos ainda não atendidos e descrição para submissão. **Não declarar integração MCP Pluggy/Plaid como concluída** até haver execução e evidências reais, sem exposição de credenciais.
