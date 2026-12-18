@@ -8,7 +8,7 @@ Data: 18/12/2026 (Brasília).
 - Código exportado para o GitHub público: React, TypeScript, TanStack Start, Tailwind e Recharts.
 - Chat determinístico PT-BR, dashboard, contas e transações, gráficos, filtros, histórico e página de arquitetura.
 - Amostra local sintética: três contas, 34 transações, valores originais em USD; BRL padrão, taxa ilustrativa fixa de R$ 5/US$, seletor de moeda.
-- CI: [22 testes e build aprovados](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/runs/50076318917).
+- CI: [25 testes e build aprovados](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/runs/50302230914).
 - Quatro testes Python offline do cálculo de padrões Sandbox aprovados.
 - [Teste manual da aplicação pública](validacao-publica.md): abertura, chat, três padrões, filtros, rotas e conversão de moeda.
 - [MCP Pluggy e Plaid: reprodução e evidências](mcp.md).
@@ -31,8 +31,8 @@ O enunciado informado no planejamento inicial pedia: app de chat em português, 
 - [ ] Registrar evidência sanitizada da execução real do laboratório Sandbox. Use [workflow manual](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/plaid-sandbox.yml).
 - [x] A amostra local do app atende ao escopo da OpenSpec etapa 1 (fixture tipada em TypeScript, em vez de JSON). O app não precisa consumir o resultado do laboratório nesta etapa; não alegar que consome.
 - [x] Capturas da interface pública: chat, contas, dashboard e gráficos.
-- [ ] Republicar o ajuste do gráfico de categorias: código do GitHub atualizado para somente gastos confirmados; a versão anteriormente publicada agrupa pagos mais pendentes na rosca.
-- [ ] Confirmar execução da [QA automatizada desktop/celular](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/public-qa.yml), incluída em 18/12/2026.
+- [ ] Confirmar republicação do ajuste do gráfico: código atualizado no GitHub e no Lovable; testes e build aprovados, republicação solicitada.
+- [x] [QA desktop/celular passou](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/runs/50302230848): chat, teclado, pergunta desconhecida, vazio, padrões, histórico, tema, painel, moeda, filtros, rotas e largura; seis capturas de evidência no artifact. Correção do gráfico será verificada na QA posterior à publicação.
 
 ## Segurança
 

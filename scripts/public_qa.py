@@ -68,6 +68,8 @@ def exercise(browser, mobile):
             page.get_by_role("button", name="Painel", exact=True).click()
         panel = page.get_by_role("complementary", name="Painel financeiro")
         expect(panel).to_be_visible()
+        expect(panel.get_by_role("heading", name="Gastos pagos por categoria", exact=True)).to_be_visible()
+        expect(panel.get_by_role("img", name=re.compile("Gráfico de rosca dos gastos pagos por categoria"))).to_be_visible()
         expect(panel).to_contain_text("R$ 15.000,00")
         page.get_by_label("Exibir valores em dólares (USD), moeda original da amostra").click()
         expect(panel).to_contain_text("US$ 3.000,00")
