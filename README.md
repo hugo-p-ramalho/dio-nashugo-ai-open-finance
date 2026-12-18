@@ -2,7 +2,7 @@
 
 [![CI — testes e build](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml)
 
-**Aplicação no Lovable:** https://nashugo-ai-dio.lovable.app/ (publicação e navegação verificadas em 17/12/2026; veja [validação manual](docs/validacao-publica.md)).
+**Aplicação no Lovable:** https://nashugo-ai-dio.lovable.app/ (publicação e navegação verificadas em 18/12/2026; veja [validação manual](docs/validacao-publica.md)).
 
 Banco educativo de demonstração para o desafio final da DIO (MVP, etapa 1). Tem um assistente por chat, um painel financeiro, a página de contas e transações e uma página de arquitetura. Toda a interface está em PT-BR.
 
@@ -21,9 +21,9 @@ Tudo o que o aplicativo mostra vem de uma amostra local sintética em `src/lib/b
 
 **O aplicativo publicado segue sem conexão externa**: não há conexão bancária, provedor de câmbio, LLM ou backend de dados. A amostra é sintética, não foi coletada da Plaid.
 
-A validação MCP é separada da aplicação. Em 17/12/2026, a conexão oficial **Pluggy Docs MCP** foi inicializada, 36 ferramentas foram descobertas e cinco consultas de referência obtiveram resultados. O servidor **Plaid MCP** oficial 0.1.1 também iniciou em STDIO e apresentou quatro ferramentas, com `plaid-python==47.0.0` fixado para compatibilidade. A consulta remota da Plaid Sandbox (Item, contas e transações) **está pendente por falta de credenciais Sandbox**. Não há resultados financeiros da Plaid neste repositório.
+A validação MCP é separada da aplicação. Em 17/12/2026, a conexão oficial **Pluggy Docs MCP** foi inicializada, 36 ferramentas foram descobertas e cinco consultas de referência obtiveram resultados. O servidor **Plaid MCP** oficial 0.1.1 também iniciou em STDIO e apresentou quatro ferramentas, com `plaid-python==47.0.0` fixado para compatibilidade. Em 18/12/2026, a consulta autenticada à Plaid Sandbox **foi executada com sucesso**: Item criado via MCP, 14 contas, 14 registros de saldo e 48 transações fictícias recuperadas entre 19/09 e 18/12/2026; 33 despesas elegíveis. A evidência foi sanitizada e registrada no [relatório JSON](docs/plaid-sandbox-evidence.json) e na [execução do GitHub Actions](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/runs/50304788242).
 
-Veja [instruções e evidências reproduzíveis](docs/mcp.md). A OpenSpec da etapa 1 exige uma amostra local; conexão bancária no produto não pertence a esta etapa. A experiência remota Sandbox é um laboratório separado, ainda pendente.
+Veja [instruções e evidências reproduzíveis](docs/mcp.md). A OpenSpec da etapa 1 exige uma amostra local; conexão bancária no produto não pertence a esta etapa. A experiência remota Sandbox é um laboratório separado, validado com sucesso. Os resultados não alimentam a interface pública.
 
 ## Cenário e exemplos de respostas
 
@@ -80,4 +80,4 @@ O código do MVP foi transferido do projeto Lovable para este repositório. Os t
 
 ## Entrega na DIO
 
-Veja [docs/entrega-dio.md](docs/entrega-dio.md) para checklist de evidências, requisitos ainda não atendidos e descrição para submissão. A conexão documental MCP Pluggy foi comprovada; o MCP Plaid foi inicializado localmente, mas a coleta Sandbox permanece pendente. Não declarar integração bancária ou origem Plaid dos dados da interface.
+Veja [docs/entrega-dio.md](docs/entrega-dio.md) para checklist de evidências, critérios verificados e descrição para submissão. A conexão documental MCP Pluggy e a coleta autenticada Plaid Sandbox foram comprovadas. Não declarar integração bancária ou origem Plaid dos dados da interface.

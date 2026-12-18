@@ -19,11 +19,11 @@ python scripts/pluggy_probe.py
 
 Documentação oficial: <https://docs.pluggy.ai/pt/docs/developer-tools/mcp>.
 
-## Plaid: servidor oficial STDIO verificado, Sandbox remoto pendente
+## Plaid: servidor oficial STDIO e Sandbox remoto verificados
 
 O servidor mcp-server-plaid 0.1.1 foi instalado e inicializado com êxito. Sua ferramenta get_sandbox_access_token, entre outras três, foi descoberta por uma sessão MCP local (registro [aqui](plaid-mcp-local-probe.json)). A versão plaid-python 48.2.0 introduziu uma incompatibilidade observada com o import plaid.api; a versão 47.0.0 foi fixada e testada.
 
-**Isso não demonstra autenticação, criação de Item ou leitura remota.** O probe local usa placeholders exclusivamente para inicialização/listagem, sem tools/call nem chamadas à API. Nenhuma credencial Sandbox autêntica estava disponível neste ambiente.
+O probe local, sozinho, não demonstra autenticação nem leitura remota. Em 18/12/2026, o proprietário configurou as credenciais Sandbox nos segredos protegidos do GitHub Actions e a execução autenticada foi concluída com sucesso. O relatório sanitizado foi extraído do artifact da execução e revisado antes de ser versionado.
 
 Reproduzir o teste local:
 
@@ -39,7 +39,21 @@ uv run --with 'mcp==1.29.0' python scripts/plaid_sandbox.py --run
 
 O script solicita valores via prompt oculto ou aceita as variáveis de ambiente PLAID_CLIENT_ID e PLAID_SECRET. O modo --run significa aceitar a fixture padrão fictícia e não cadastrar webhook nem dados personalizados. Não inserir segredos na linha de comando, código ou histórico Git. Somente Sandbox; o host de produção é proibido pelo script.
 
-O servidor MCP oficial cria o Item de teste e devolve o access token através de get_sandbox_access_token. Como ele não expõe ferramentas diretas de listagem de contas/transações, o cliente usa o token apenas no processo para consultar as APIs Sandbox /accounts/get, /accounts/balance/get e /transactions/get (90 dias, paginação), exclui transferências conhecidas e pagamentos de cartão dos cálculos e gera três tabelas agregadas de gastos. O relatório não imprime os tokens nem identificadores das contas e transações. **A sequência remota ainda precisa ser efetivamente executada com credenciais Sandbox.**
+O servidor MCP oficial cria o Item de teste e devolve o access token através de get_sandbox_access_token. Como ele não expõe ferramentas diretas de listagem de contas/transações, o cliente usa o token apenas no processo para consultar as APIs Sandbox /accounts/get, /accounts/balance/get e /transactions/get (90 dias, paginação), exclui transferências conhecidas e pagamentos de cartão dos cálculos e gera três tabelas agregadas de gastos. O relatório não imprime os tokens nem identificadores das contas e transações. **A sequência remota foi executada e aprovada** em 18/12/2026, às 10h30 (Brasília). Consulte o [relatório JSON verificado](plaid-sandbox-evidence.json) e a [execução aprovada](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/runs/50304788242).
+
+### Resultados observados — dados fictícios do Sandbox
+
+| Verificação | Resultado |
+|---|---|
+| Item criado | `get_sandbox_access_token` via MCP STDIO |
+| Contas e saldos | 14 contas; 14 registros de saldo |
+| Transações | 48, de 19/09/2026 a 18/12/2026 |
+| Despesas elegíveis | 33, total US$ 12.823,38 |
+| Padrão 1 — categoria de maior gasto | Loan payments: US$ 6.235,50, 3 registros |
+| Padrão 2 — comerciante identificado mais frequente | Uber: 6 registros, US$ 35,19 (12 despesas sem comerciante identificado) |
+| Padrão 3 — dias de maior gasto | 20/09, 20/10 e 19/11: US$ 3.078,50 em cada dia |
+
+Todos os valores acima são dados de teste, não dinheiro ou movimentações reais. Não há identificadores de conta, transação, Item nem tokens no relatório.
 
 Fonte: <https://github.com/plaid/ai-coding-toolkit/tree/main/sandbox>, <https://plaid.com/docs/sandbox/> e <https://plaid.com/docs/api/products/transactions/>.
 

@@ -1,0 +1,225 @@
+{
+  "timestampUtc": "2026-12-18T13:30:04.499058+00:00",
+  "server": {
+    "name": "plaid",
+    "title": null,
+    "version": "0.1.1",
+    "websiteUrl": null,
+    "icons": null
+  },
+  "protocolVersion": "2025-11-25",
+  "tools": [
+    "search_documentation",
+    "get_sandbox_access_token",
+    "get_mock_data_prompt",
+    "simulate_webhook"
+  ],
+  "transport": "stdio",
+  "sandboxApiExecuted": true,
+  "packages": {
+    "mcp-server-plaid": "0.1.1",
+    "plaid-python": "47.0.0"
+  },
+  "source": "https://sandbox.plaid.com",
+  "itemCreatedVia": "get_sandbox_access_token (MCP)",
+  "readEndpoints": [
+    "/accounts/get",
+    "/accounts/balance/get",
+    "/transactions/get"
+  ],
+  "dateRange": [
+    "2026-09-19",
+    "2026-12-18"
+  ],
+  "accountCount": 14,
+  "balanceCount": 14,
+  "transactionCount": 48,
+  "balances": [
+    {
+      "type": "depository",
+      "subtype": "checking",
+      "currency": "USD",
+      "available": "100",
+      "current": "110"
+    },
+    {
+      "type": "depository",
+      "subtype": "savings",
+      "currency": "USD",
+      "available": "200",
+      "current": "210"
+    },
+    {
+      "type": "depository",
+      "subtype": "cd",
+      "currency": "USD",
+      "available": null,
+      "current": "1000"
+    },
+    {
+      "type": "credit",
+      "subtype": "credit card",
+      "currency": "USD",
+      "available": null,
+      "current": "410"
+    },
+    {
+      "type": "depository",
+      "subtype": "money market",
+      "currency": "USD",
+      "available": "43200",
+      "current": "43200"
+    },
+    {
+      "type": "investment",
+      "subtype": "ira",
+      "currency": "USD",
+      "available": null,
+      "current": "320.76"
+    },
+    {
+      "type": "investment",
+      "subtype": "401k",
+      "currency": "USD",
+      "available": null,
+      "current": "23631.9805"
+    },
+    {
+      "type": "loan",
+      "subtype": "student",
+      "currency": "USD",
+      "available": null,
+      "current": "65262"
+    },
+    {
+      "type": "loan",
+      "subtype": "mortgage",
+      "currency": "USD",
+      "available": null,
+      "current": "56302.06"
+    },
+    {
+      "type": "depository",
+      "subtype": "hsa",
+      "currency": "USD",
+      "available": "6009",
+      "current": "6009"
+    },
+    {
+      "type": "depository",
+      "subtype": "cash management",
+      "currency": "USD",
+      "available": "12060",
+      "current": "12060"
+    },
+    {
+      "type": "loan",
+      "subtype": "auto",
+      "currency": "USD",
+      "available": null,
+      "current": "23211.33"
+    },
+    {
+      "type": "loan",
+      "subtype": "home equity",
+      "currency": "USD",
+      "available": "47647.5",
+      "current": "13500.5"
+    },
+    {
+      "type": "credit",
+      "subtype": "credit card",
+      "currency": "USD",
+      "available": "4980",
+      "current": "5020"
+    }
+  ],
+  "analysis": {
+    "scope": "positive settled USD amounts, excluding known transfers and credit-card payments",
+    "paidExpenseCount": 33,
+    "paidExpenseUsdCents": 1282338,
+    "patterns": {
+      "highestCategories": [
+        {
+          "label": "LOAN_PAYMENTS",
+          "amountUsdCents": 623550,
+          "count": 3
+        },
+        {
+          "label": "FOOD_AND_DRINK",
+          "amountUsdCents": 154899,
+          "count": 9
+        },
+        {
+          "label": "TRANSPORTATION",
+          "amountUsdCents": 153519,
+          "count": 9
+        },
+        {
+          "label": "RENT_AND_UTILITIES",
+          "amountUsdCents": 150000,
+          "count": 3
+        },
+        {
+          "label": "TRAVEL",
+          "amountUsdCents": 150000,
+          "count": 3
+        }
+      ],
+      "frequentMerchants": [
+        {
+          "label": "Sem comerciante identificado",
+          "amountUsdCents": 947100,
+          "count": 12
+        },
+        {
+          "label": "Uber",
+          "amountUsdCents": 3519,
+          "count": 6
+        },
+        {
+          "label": "KFC",
+          "amountUsdCents": 150000,
+          "count": 3
+        },
+        {
+          "label": "United Airlines",
+          "amountUsdCents": 150000,
+          "count": 3
+        },
+        {
+          "label": "FUN",
+          "amountUsdCents": 26820,
+          "count": 3
+        }
+      ],
+      "highestSpendingDays": [
+        {
+          "label": "2026-09-20",
+          "amountUsdCents": 307850,
+          "count": 3
+        },
+        {
+          "label": "2026-10-20",
+          "amountUsdCents": 307850,
+          "count": 3
+        },
+        {
+          "label": "2026-11-19",
+          "amountUsdCents": 307850,
+          "count": 3
+        },
+        {
+          "label": "2026-09-21",
+          "amountUsdCents": 50000,
+          "count": 1
+        },
+        {
+          "label": "2026-09-26",
+          "amountUsdCents": 50000,
+          "count": 1
+        }
+      ]
+    }
+  }
+}
