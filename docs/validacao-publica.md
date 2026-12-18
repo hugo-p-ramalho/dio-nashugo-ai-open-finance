@@ -27,4 +27,18 @@ Pergunta executada na aplicação: **Mostre três padrões**
 | Recorrência | Aluguel, Mercado Bom Preço e StreamFlix Demo aparecem nos três meses; últimas despesas: R$ 4.250,00, R$ 467,50 e R$ 79,95. |
 | Comparação mensal | Dezembro até dia 15: R$ 6.481,20, R$ 950,25 acima de novembro (R$ 5.530,95); dezembro ainda não terminou. |
 
-A aplicação explicitou que a amostra é fictícia, a taxa de conversão não é uma cotação real e as observações não são recomendações financeiras. Esta é evidência textual coletada por navegação e interação efetiva na URL pública, não uma prova de conexão bancária. Validação mobile específica e capturas de tela ainda não foram realizadas nesta rodada.
+A aplicação explicitou que a amostra é fictícia, a taxa de conversão não é uma cotação real e as observações não são recomendações financeiras. Esta é evidência textual coletada por navegação e interação efetiva na URL pública, não uma prova de conexão bancária. Validação mobile específica ainda não foi realizada nesta rodada.
+
+## Capturas da URL pública
+
+### Chat — três padrões
+
+![Chat demonstrativo com três padrões de gastos](evidencias/nashugo-chat-padroes.jpg)
+
+### Contas e transações
+
+![Contas e transações fictícias](evidencias/nashugo-contas-transacoes.jpg)
+
+### Dashboard — gráficos
+
+![Gráficos da amostra e padrões de gastos](evidencias/nashugo-dashboard-gastos.jpg)

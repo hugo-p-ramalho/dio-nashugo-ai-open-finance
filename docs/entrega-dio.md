@@ -25,10 +25,11 @@ O enunciado informado no planejamento inicial pedia: app de chat em português, 
 - [x] Validação de cálculos, testes e compilação.
 - [x] Pluggy Docs MCP: inicialização, descoberta e cinco consultas de documentação.
 - [x] Plaid STDIO: servidor oficial inicializado; ferramenta de criação de token descoberta.
-- [x] Três padrões demonstrados na amostra sintética local, com evidência textual.
+- [x] Três padrões demonstrados na amostra sintética local, com evidências textuais e visuais.
 - [ ] Executar `scripts/plaid_sandbox.py --run` com credenciais Sandbox legítimas: criar Item via MCP, recuperar contas, saldos, transações paginadas e três padrões reais de teste. As credenciais não estavam disponíveis.
 - [ ] Atualizar evidências e confirmar ajuste de dados/publicação conforme a coleta Sandbox e o enunciado; o app **não está conectado** ao Plaid nem usa seus resultados.
-- [ ] Completar evidências visuais e teste específico em viewport móvel.
+- [x] Capturas da interface pública: chat, contas, dashboard e gráficos.
+- [ ] Teste específico em viewport móvel.
 
 ## Segurança
 
