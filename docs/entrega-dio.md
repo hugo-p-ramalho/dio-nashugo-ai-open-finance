@@ -1,6 +1,6 @@
 # Entrega DIO — Nashugo AI
 
-Data: 17/12/2026 (Brasília).
+Data: 18/12/2026 (Brasília).
 
 ## Escopo verificável
 
@@ -21,15 +21,17 @@ O enunciado informado no planejamento inicial pedia: app de chat em português, 
 
 - [x] Chat PT-BR, painel e app publicado.
 - [x] GitHub público, README e documentação.
+- [x] [OpenSpec original e decisões](openspec.md), [prompts enviados](prompts-lovable.md), exemplos e fontes no README.
 - [x] Melhoria: seletor de BRL/USD com taxa demonstrativa explícita.
 - [x] Validação de cálculos, testes e compilação.
 - [x] Pluggy Docs MCP: inicialização, descoberta e cinco consultas de documentação.
 - [x] Plaid STDIO: servidor oficial inicializado; ferramenta de criação de token descoberta.
 - [x] Três padrões demonstrados na amostra sintética local, com evidências textuais e visuais.
 - [ ] Executar `scripts/plaid_sandbox.py --run` com credenciais Sandbox legítimas: criar Item via MCP, recuperar contas, saldos, transações paginadas e três padrões reais de teste. As credenciais não estavam disponíveis.
-- [ ] Atualizar evidências e confirmar ajuste de dados/publicação conforme a coleta Sandbox e o enunciado; o app **não está conectado** ao Plaid nem usa seus resultados.
+- [ ] Registrar evidência sanitizada da execução real do laboratório Sandbox. Use [workflow manual](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/plaid-sandbox.yml).
+- [x] A amostra local do app atende ao escopo da OpenSpec etapa 1 (fixture tipada em TypeScript, em vez de JSON). O app não precisa consumir o resultado do laboratório nesta etapa; não alegar que consome.
 - [x] Capturas da interface pública: chat, contas, dashboard e gráficos.
-- [ ] Teste específico em viewport móvel.
+- [ ] Confirmar execução da [QA automatizada desktop/celular](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/public-qa.yml), incluída em 18/12/2026.
 
 ## Segurança
 

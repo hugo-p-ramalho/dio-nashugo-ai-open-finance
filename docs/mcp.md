@@ -45,4 +45,11 @@ Fonte: <https://github.com/plaid/ai-coding-toolkit/tree/main/sandbox>, <https://
 
 ## Relação com o produto
 
-A versão pública do Lovable continua usando fixture sintética local; as evidências MCP são separadas. Nenhuma consulta real da Plaid é atribuída ao app. A origem da amostra deve ser atualizada somente após uma coleta Sandbox comprovada e uma nova publicação que realmente consuma essa coleta.
+A versão pública do Lovable continua usando fixture sintética local; as evidências MCP são separadas. Nenhuma consulta real da Plaid é atribuída ao app. A OpenSpec da etapa 1 prevê a fixture local; não é necessário mudar sua origem para comprovar o laboratório separado. Qualquer integração futura deve ser descrita somente depois de realmente implementada e testada.
+
+## Alternativa: execução manual protegida no GitHub Actions
+
+1. Obter apenas as credenciais Sandbox no Dashboard Plaid. Não usar chaves de produção.
+2. Revisar [o workflow](../.github/workflows/plaid-sandbox.yml) e cadastrar os dois segredos `PLAID_CLIENT_ID` e `PLAID_SECRET` em [Settings → Secrets and variables → Actions](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/settings/secrets/actions). Nunca incluí-los em mensagens, código ou arquivos públicos.
+3. Abrir [Evidência Plaid Sandbox (manual)](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/plaid-sandbox.yml), escolher **Run workflow** na branch main. O relatório sanitizado será disponibilizado como artifact caso a execução passe. Seu conteúdo deve ser revisado antes de adicionar evidência ao repositório público.
+4. Remover os segredos depois da validação se não desejar mantê-los no GitHub. A execução não faz transações financeiras reais nem usa credenciais de produção.

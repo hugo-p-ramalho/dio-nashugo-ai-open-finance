@@ -1,0 +1,53 @@
+name: Evidência Plaid Sandbox (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
+      - name: Offline tests
+        run: uv run --with 'mcp==1.29.0' python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Sandbox-only collection
+        env:
+          PLAID_CLIENT_ID: ${{ secrets.PLAID_CLIENT_ID }}
+          PLAID_SECRET: ${{ secrets.PLAID_SECRET }}
+        run: |
+          set -eu
+          if [ -z "$PLAID_CLIENT_ID" ] || [ -z "$PLAID_SECRET" ]; then
+            echo "::error::Configure PLAID_CLIENT_ID and PLAID_SECRET with Sandbox-only credentials in Actions secrets."
+            exit 1
+          fi
+          mkdir -p evidence
+          uv run --with 'mcp==1.29.0' python scripts/plaid_sandbox.py --run > evidence/plaid-sandbox.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("evidence/plaid-sandbox.json")
+          r = json.loads(p.read_text())
+          if not (r["sandboxApiExecuted"] is True and r["source"] == "https://sandbox.plaid.com" and
+                  r["accountCount"] > 0 and r["balanceCount"] > 0 and r["transactionCount"] > 0):
+              raise SystemExit("Sandbox evidence incomplete")
+          if not all(r["analysis"]["patterns"].values()):
+              raise SystemExit("No spending patterns in Sandbox evidence")
+          print("Verified Sandbox Item, accounts, balances, paginated transactions and three aggregate patterns.")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: plaid-sandbox-evidence
+          path: evidence/plaid-sandbox.json
+          retention-days: 14
+          if-no-files-found: error

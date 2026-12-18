@@ -23,7 +23,18 @@ Tudo o que o aplicativo mostra vem de uma amostra local sintética em `src/lib/b
 
 A validação MCP é separada da aplicação. Em 17/12/2026, a conexão oficial **Pluggy Docs MCP** foi inicializada, 36 ferramentas foram descobertas e cinco consultas de referência obtiveram resultados. O servidor **Plaid MCP** oficial 0.1.1 também iniciou em STDIO e apresentou quatro ferramentas, com `plaid-python==47.0.0` fixado para compatibilidade. A consulta remota da Plaid Sandbox (Item, contas e transações) **está pendente por falta de credenciais Sandbox**. Não há resultados financeiros da Plaid neste repositório.
 
-Veja [instruções e evidências reproduzíveis](docs/mcp.md). A etapa 2 de conexão do produto com dados externos continua não implementada.
+Veja [instruções e evidências reproduzíveis](docs/mcp.md). A OpenSpec da etapa 1 exige uma amostra local; conexão bancária no produto não pertence a esta etapa. A experiência remota Sandbox é um laboratório separado, ainda pendente.
+
+## Cenário e exemplos de respostas
+
+Um usuário quer saber quanto pode gastar, entender a dívida do cartão e identificar hábitos de consumo. O chat responde a partir da amostra local e informa o período e a origem dos dados. Exemplos verificados: “Quanto tenho disponível?” → R$ 15.000,00 (US$ 3.000,00); “Qual a dívida do cartão?” → R$ 2.050,00 (US$ 410,00); “Mostre três padrões” → categorias de maior gasto, estabelecimentos frequentes e recorrências. A [evidência da interface](docs/validacao-publica.md) registra os exemplos; não são dados de bancos reais.
+
+## Especificação e decisões
+
+- [OpenSpec original e ajustes](docs/openspec.md).
+- [Prompts efetivamente enviados no Lovable](docs/prompts-lovable.md).
+- [Configuração MCP, evidências e laboratório Sandbox](docs/mcp.md).
+- [QA automatizada da demo pública](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/public-qa.yml) (resultado deve ser consultado na execução).
 
 ## Moeda
 
