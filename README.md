@@ -2,7 +2,7 @@
 
 [![CI — testes e build](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml/badge.svg)](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml)
 
-**Aplicação no Lovable:** https://nashugo-ai-dio.lovable.app/ (publicação informada pelo provedor; verificar acesso público e navegação antes da submissão).
+**Aplicação no Lovable:** https://nashugo-ai-dio.lovable.app/ (publicação e navegação verificadas em 17/12/2026; veja [validação manual](docs/validacao-publica.md)).
 
 Banco educativo de demonstração para o desafio final da DIO (MVP, etapa 1). Tem um assistente por chat, um painel financeiro, a página de contas e transações e uma página de arquitetura. Toda a interface está em PT-BR.
 
@@ -17,11 +17,13 @@ Tudo o que o aplicativo mostra vem de uma amostra local sintética em `src/lib/b
 - A data de referência 15/12/2026, usada no lugar da data de hoje.
 - A **taxa demonstrativa de R$ 5,00 por US$ 1,00** (`DEMO_BRL_PER_USD` em `src/lib/bank/money.ts`). Ela é fixa e fictícia: não é cotação real e não vem de nenhum serviço de câmbio.
 
-## Integrações reais
+## Integrações e evidências MCP
 
-**Nenhuma nesta etapa.** Não há conexão com banco, Pluggy, Plaid, servidor MCP, serviço de câmbio ou modelo de linguagem. Nenhuma chamada a esses provedores foi feita ou testada, portanto não existem resultados reais deles neste repositório. Também não há backend, credenciais ou contas reais.
+**O aplicativo publicado segue sem conexão externa**: não há conexão bancária, provedor de câmbio, LLM ou backend de dados. A amostra é sintética, não foi coletada da Plaid.
 
-A etapa 2 (planejada, não implementada) prevê uma integração em servidor, com segredos protegidos, que devolva os dados no mesmo formato `Account`/`Transaction` usado aqui.
+A validação MCP é separada da aplicação. Em 17/12/2026, a conexão oficial **Pluggy Docs MCP** foi inicializada, 36 ferramentas foram descobertas e cinco consultas de referência obtiveram resultados. O servidor **Plaid MCP** oficial 0.1.1 também iniciou em STDIO e apresentou quatro ferramentas, com `plaid-python==47.0.0` fixado para compatibilidade. A consulta remota da Plaid Sandbox (Item, contas e transações) **está pendente por falta de credenciais Sandbox**. Não há resultados financeiros da Plaid neste repositório.
+
+Veja [instruções e evidências reproduzíveis](docs/mcp.md). A etapa 2 de conexão do produto com dados externos continua não implementada.
 
 ## Moeda
 
@@ -61,8 +63,8 @@ Feito com TanStack Start, React, TypeScript, Tailwind CSS, shadcn/ui e Recharts.
 
 ## Validação do código exportado
 
-O código do MVP foi transferido do projeto Lovable para este repositório. Os testes e a compilação são executados automaticamente no [GitHub Actions](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml), com `bun install --frozen-lockfile`, `bun run test` e `bun run build`. A primeira execução, em 17/12/2026, concluiu **22 testes aprovados em 2 arquivos** e **build bem-sucedido**. Isso valida a lógica testada e a compilação, **não** substitui teste ponta a ponta na URL pública nem comprova conexão bancária ou MCP.
+O código do MVP foi transferido do projeto Lovable para este repositório. Os testes e a compilação são executados automaticamente no [GitHub Actions](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml), com `bun install --frozen-lockfile`, `bun run test` e `bun run build`. A primeira execução, em 17/12/2026, concluiu **22 testes aprovados em 2 arquivos** e **build bem-sucedido**. Isso valida a lógica testada e a compilação. A [validação manual](docs/validacao-publica.md) confirmou abertura, chat, filtros, rotas e seletor de moeda. Adicionalmente, quatro testes Python offline do script de análise Sandbox foram aprovados (`uv run --with 'mcp==1.29.0' python -m unittest discover -s scripts -p 'test_*.py'`).
 
 ## Entrega na DIO
 
-Veja [docs/entrega-dio.md](docs/entrega-dio.md) para checklist de evidências, requisitos ainda não atendidos e descrição para submissão. **Não declarar integração MCP Pluggy/Plaid como concluída** até haver execução e evidências reais, sem exposição de credenciais.
+Veja [docs/entrega-dio.md](docs/entrega-dio.md) para checklist de evidências, requisitos ainda não atendidos e descrição para submissão. A conexão documental MCP Pluggy foi comprovada; o MCP Plaid foi inicializado localmente, mas a coleta Sandbox permanece pendente. Não declarar integração bancária ou origem Plaid dos dados da interface.

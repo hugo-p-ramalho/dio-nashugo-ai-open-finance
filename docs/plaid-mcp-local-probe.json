@@ -1,0 +1,24 @@
+{
+  "timestampUtc": "2026-12-18T00:43:03.751604+00:00",
+  "server": {
+    "name": "plaid",
+    "title": null,
+    "version": "0.1.1",
+    "websiteUrl": null,
+    "icons": null
+  },
+  "protocolVersion": "2025-11-25",
+  "tools": [
+    "get_sandbox_access_token",
+    "search_documentation",
+    "get_mock_data_prompt",
+    "simulate_webhook"
+  ],
+  "transport": "stdio",
+  "sandboxApiExecuted": false,
+  "packages": {
+    "mcp-server-plaid": "0.1.1",
+    "plaid-python": "47.0.0"
+  },
+  "scope": "local initialization and tool discovery only; no credentials or remote API calls"
+}

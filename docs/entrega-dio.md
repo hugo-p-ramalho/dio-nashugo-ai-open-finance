@@ -1,35 +1,43 @@
 # Entrega DIO — Nashugo AI
 
-Data do acompanhamento: 17/12/2026.
+Data: 17/12/2026 (Brasília).
 
-## Escopo entregue e verificável
+## Escopo verificável
 
-- Aplicação feita inicialmente no Lovable, exportada para este repositório GitHub.
-- React + TypeScript + TanStack Start + Tailwind + Recharts.
-- Interface PT-BR com chat determinístico, dashboard, contas e transações.
-- Dados de demonstração **100% sintéticos**, três contas e 34 transações, com origem USD e visualização inicial BRL.
-- Conversão demonstrativa fixa: **US$ 1,00 = R$ 5,00**; seletor BRL/USD e preservação dos valores originais.
-- Motor de análise com categorias, filtros de período, cartões, pendentes e transferências.
-- [CI no GitHub Actions](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml): primeira execução teve 22 testes aprovados e build de produção aprovado.
-- Aplicação informada como publicada no Lovable: https://nashugo-ai-dio.lovable.app/ — o funcionamento ponta a ponta no endereço precisa ser validado.
+- Aplicação Lovable publicada: https://nashugo-ai-dio.lovable.app/.
+- Código exportado para o GitHub público: React, TypeScript, TanStack Start, Tailwind e Recharts.
+- Chat determinístico PT-BR, dashboard, contas e transações, gráficos, filtros, histórico e página de arquitetura.
+- Amostra local sintética: três contas, 34 transações, valores originais em USD; BRL padrão, taxa ilustrativa fixa de R$ 5/US$, seletor de moeda.
+- CI: [22 testes e build aprovados](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/runs/50076318917).
+- Quatro testes Python offline do cálculo de padrões Sandbox aprovados.
+- [Teste manual da aplicação pública](validacao-publica.md): abertura, chat, três padrões, filtros, rotas e conversão de moeda.
+- [MCP Pluggy e Plaid: reprodução e evidências](mcp.md).
+- [Evidência de consultas MCP Pluggy](pluggy-mcp-evidence.json).
+- [Evidência do probe STDIO Plaid](plaid-mcp-local-probe.json).
 
-## Lacunas para cumprir o desafio completo
+## Critérios de aceite
 
-- [ ] **MCP Pluggy:** executar efetivamente o endpoint de documentação `https://mcp.pluggy.ai/mcp` (Streamable HTTP), registrar as perguntas de documentação e resultados reproduzíveis com data e evidências.
-- [ ] **MCP Plaid:** configurar Sandbox no ambiente de execução aprovado (cliente e segredo somente por variáveis de ambiente), criar Item de teste, consultar contas, saldos e transações via servidor MCP, registrar evidências com segredos e identificadores sensíveis ocultados. A convenção Plaid usa despesa positiva.
-- [ ] **Ponte MCP ↔ aplicativo:** ou apresentar, conforme as exigências oficiais, o chat consultando os dados reais de Sandbox por integração segura em backend, ou deixar claro que o MVP responde apenas à amostra local e apresentar testes MCP como evidência separada. **O projeto atual não tem integração com provedores.**
-- [ ] Capturas de tela de três padrões de gastos com origem de dados claramente identificada; telas de chat, dashboard e contas.
-- [ ] Teste manual na URL pública: abertura, responsividade, rotas, troca de moeda, chat e filtros, sem erros.
-- [ ] Conferir os critérios de aceite específicos no enunciado da DIO antes da submissão.
+O enunciado informado no planejamento inicial pedia: app de chat em português, Pluggy Docs MCP sem chave, Plaid Sandbox via MCP STDIO, criação de Item e consulta de contas/saldos/transações, três padrões, Lovable, GitHub público, descrição e evidências, dados fictícios e chaves protegidas.
 
-## Controles de segurança
+- [x] Chat PT-BR, painel e app publicado.
+- [x] GitHub público, README e documentação.
+- [x] Melhoria: seletor de BRL/USD com taxa demonstrativa explícita.
+- [x] Validação de cálculos, testes e compilação.
+- [x] Pluggy Docs MCP: inicialização, descoberta e cinco consultas de documentação.
+- [x] Plaid STDIO: servidor oficial inicializado; ferramenta de criação de token descoberta.
+- [x] Três padrões demonstrados na amostra sintética local, com evidência textual.
+- [ ] Executar `scripts/plaid_sandbox.py --run` com credenciais Sandbox legítimas: criar Item via MCP, recuperar contas, saldos, transações paginadas e três padrões reais de teste. As credenciais não estavam disponíveis.
+- [ ] Atualizar evidências e confirmar ajuste de dados/publicação conforme a coleta Sandbox e o enunciado; o app **não está conectado** ao Plaid nem usa seus resultados.
+- [ ] Completar evidências visuais e teste específico em viewport móvel.
 
-Não enviar ao repositório: Plaid Client ID/secret, credenciais de Pluggy, tokens, IDs reais de contas, extratos pessoais ou dados bancários privados. Nunca incluir prints contendo segredos. Proibir alegações de que o chat se conecta ao Plaid/Pluggy até que essa integração tenha sido implantada e testada.
+## Segurança
 
-## Texto preliminar para a submissão (somente após atender às lacunas)
+Não versionar chaves, tokens, identificadores de contas ou transações, informações bancárias privadas ou prints contendo segredos. Nenhuma operação financeira real: o script de coleta restringe-se ao host oficial Sandbox.
 
-**Nashugo AI — DIO**: demonstração de um assistente financeiro em português com dashboard, análise de transações, identificação de padrões de consumo e alternância entre reais e dólares. Desenvolvido inicialmente com Lovable e evoluído em repositório aberto com CI, testes e build automatizados. Os dados da aplicação são sintéticos; a taxa de câmbio é demonstrativa e não representa cotação ao vivo. O repositório contém instruções e evidências técnicas do desafio, com separação clara entre funcionalidades simuladas e integrações efetivamente verificadas.
+## Descrição da versão atualmente publicada
+
+Nashugo AI — DIO é um assistente financeiro educacional em português com dashboard, análise de transações, padrões de consumo e alternância BRL/USD. Desenvolvido inicialmente no Lovable com dados fictícios locais e testes automatizados. Foram realizadas consultas ao MCP documental da Pluggy e inicialização do MCP oficial Plaid em STDIO; a coleta Auth/Sandbox permanece pendente. O app atual não lê contas bancárias nem resultados da Plaid. A taxa usada não é uma cotação ao vivo.
 
 Repositório: https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance
 
-URL: https://nashugo-ai-dio.lovable.app/
+Demo: https://nashugo-ai-dio.lovable.app/
