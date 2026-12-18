@@ -31,6 +31,7 @@ O enunciado informado no planejamento inicial pedia: app de chat em português, 
 - [ ] Registrar evidência sanitizada da execução real do laboratório Sandbox. Use [workflow manual](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/plaid-sandbox.yml).
 - [x] A amostra local do app atende ao escopo da OpenSpec etapa 1 (fixture tipada em TypeScript, em vez de JSON). O app não precisa consumir o resultado do laboratório nesta etapa; não alegar que consome.
 - [x] Capturas da interface pública: chat, contas, dashboard e gráficos.
+- [ ] Republicar o ajuste do gráfico de categorias: código do GitHub atualizado para somente gastos confirmados; a versão anteriormente publicada agrupa pagos mais pendentes na rosca.
 - [ ] Confirmar execução da [QA automatizada desktop/celular](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/public-qa.yml), incluída em 18/12/2026.
 
 ## Segurança

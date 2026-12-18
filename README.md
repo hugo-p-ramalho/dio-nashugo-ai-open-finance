@@ -27,7 +27,7 @@ Veja [instruções e evidências reproduzíveis](docs/mcp.md). A OpenSpec da eta
 
 ## Cenário e exemplos de respostas
 
-Um usuário quer saber quanto pode gastar, entender a dívida do cartão e identificar hábitos de consumo. O chat responde a partir da amostra local e informa o período e a origem dos dados. Exemplos verificados: “Quanto tenho disponível?” → R$ 15.000,00 (US$ 3.000,00); “Qual a dívida do cartão?” → R$ 2.050,00 (US$ 410,00); “Mostre três padrões” → categorias de maior gasto, estabelecimentos frequentes e recorrências. A [evidência da interface](docs/validacao-publica.md) registra os exemplos; não são dados de bancos reais.
+Um usuário quer saber quanto pode gastar, entender a dívida do cartão e identificar hábitos de consumo. O chat responde a partir da amostra local e informa o período e a origem dos dados. Exemplos verificados: “Quanto tenho disponível?” → R$ 15.000,00 (US$ 3.000,00); “Qual a dívida do cartão?” → R$ 2.050,00 (US$ 410,00); “Mostre três padrões” → categoria de maior gasto, recorrências em três meses e comparação mensal. A [evidência da interface](docs/validacao-publica.md) registra os exemplos; não são dados de bancos reais.
 
 ## Especificação e decisões
 
@@ -73,6 +73,8 @@ bun run build    # build de produção
 Feito com TanStack Start, React, TypeScript, Tailwind CSS, shadcn/ui e Recharts.
 
 ## Validação do código exportado
+
+Em 18/12/2026, a versão do repositório foi ajustada para que o gráfico por categoria inclua somente gastos pagos, conforme a OpenSpec. A demo pública anterior ainda precisa receber e validar essa correção; ela separa pagos e pendentes nos cartões e no gráfico mensal, mas a rosca inclui ambos.
 
 O código do MVP foi transferido do projeto Lovable para este repositório. Os testes e a compilação são executados automaticamente no [GitHub Actions](https://github.com/hugo-p-ramalho/dio-nashugo-ai-open-finance/actions/workflows/ci.yml), com `bun install --frozen-lockfile`, `bun run test` e `bun run build`. A primeira execução, em 17/12/2026, concluiu **22 testes aprovados em 2 arquivos** e **build bem-sucedido**. Isso valida a lógica testada e a compilação. A [validação manual](docs/validacao-publica.md) confirmou abertura, chat, filtros, rotas e seletor de moeda. Adicionalmente, quatro testes Python offline do script de análise Sandbox foram aprovados (`uv run --with 'mcp==1.29.0' python -m unittest discover -s scripts -p 'test_*.py'`).
 

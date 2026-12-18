@@ -46,7 +46,7 @@ export function DashboardPanel() {
     return {
       expenses: sumExpenses(scoped),
       income: sumIncome(scoped),
-      categories: spendingByCategory(scoped),
+      categories: spendingByCategory(scoped.filter((t) => !t.pending)),
       months: monthlySummary(filterTransactions({ accountId: acc })).map((m) => ({
         label: m.label,
         pagos: m.expensesPaid,
@@ -149,14 +149,14 @@ export function DashboardPanel() {
           </div>
         </dl>
 
-        <h3 className="pt-2 text-sm font-semibold">Gastos por categoria</h3>
+        <h3 className="pt-2 text-sm font-semibold">Gastos pagos por categoria</h3>
         {data.categories.length === 0 ? (
           <p className="rounded-lg bg-muted/60 p-4 text-sm text-muted-foreground">
-            Não há gastos na amostra para esse filtro.
+            Não há gastos pagos na amostra para esse filtro.
           </p>
         ) : (
           <>
-            <div className="h-48" role="img" aria-label="Gráfico de rosca dos gastos por categoria. Os valores estão na lista a seguir.">
+            <div className="h-48" role="img" aria-label="Gráfico de rosca dos gastos pagos por categoria. Os valores estão na lista a seguir.">
               <ClientOnly fallback={null}>
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -184,7 +184,7 @@ export function DashboardPanel() {
                 <li key={c.category} className="grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-2">
                   <span className="size-2.5 rounded-full" style={{ background: CATEGORY_COLORS[c.category] }} aria-hidden="true" />
                   <span className="truncate">{c.label}</span>
-                  <span className="text-xs text-muted-foreground">{percent(c.total, data.expenses.total)}</span>
+                  <span className="text-xs text-muted-foreground">{percent(c.total, data.expenses.paid)}</span>
                   <span className="tabular font-medium">{money(c.total)}</span>
                 </li>
               ))}

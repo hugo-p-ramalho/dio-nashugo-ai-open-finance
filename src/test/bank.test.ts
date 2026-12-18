@@ -72,6 +72,21 @@ describe("gastos", () => {
     expect(topExpenses(dec, 1)[0]?.name).toContain("Aluguel");
   });
 
+  it("categorias confirmadas excluem pendências e conciliam com gastos pagos", () => {
+    const dec = filterTransactions({ period: currentMonth() });
+    const confirmed = spendingByCategory(dec.filter((t) => !t.pending));
+    expect(confirmed.reduce((sum, c) => sum + c.total, 0)).toBe(sumExpenses(dec).paid);
+    expect(confirmed.every((c) => c.pending === 0)).toBe(true);
+  });
+  
+  it("filtros sem registros resultam em totais zerados", () => {
+    const result = filterTransactions({ query: "sem correspondência zzz" });
+    expect(result).toEqual([]);
+    expect(sumExpenses(result)).toEqual({ paid: 0, pending: 0, total: 0 });
+    expect(sumIncome(result)).toEqual({ paid: 0, pending: 0, total: 0 });
+    expect(spendingByCategory(result)).toEqual([]);
+  });
+
   it("ordena da mais recente para a mais antiga", () => {
     const all = filterTransactions();
     expect(all[0]?.date).toBe("2026-12-15");
@@ -82,6 +97,16 @@ describe("gastos", () => {
 });
 
 describe("períodos", () => {
+  it("inclui as duas datas-limite e exclui datas externas", () => {
+    const period = { start: "2026-12-14", end: "2026-12-15", label: "intervalo" };
+    const result = filterTransactions({ period });
+    expect(result.map((t) => t.date)).toContain(period.start);
+    expect(result.map((t) => t.date)).toContain(period.end);
+    expect(result.every((t) => t.date >= period.start && t.date <= period.end)).toBe(true);
+    expect(filterTransactions({ period: { start: period.end, end: period.end, label: "um dia" } }))
+      .toEqual(result.filter((t) => t.date === period.end));
+  });
+
   it("reconhece mês atual, mês passado e mês por nome", () => {
     expect(parsePeriod("quanto gastei este mes")).toMatchObject({ start: "2026-12-01", end: "2026-12-15" });
     expect(parsePeriod("gastos do mes passado")).toMatchObject({ start: "2026-11-01", end: "2026-11-30" });
