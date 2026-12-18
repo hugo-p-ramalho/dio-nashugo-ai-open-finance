@@ -1,6 +1,10 @@
 name: Evidência Plaid Sandbox (manual)
 on:
   workflow_dispatch:
+  # One-time authorized validation after Sandbox secrets were configured.
+  push:
+    branches: [main]
+    paths: [docs/plaid-validation-request-2026-12-18.md]
 permissions:
   contents: read
 jobs:
